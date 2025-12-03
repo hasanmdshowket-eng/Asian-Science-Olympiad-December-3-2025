@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asian Science Olympiad - Grade 4 Integrated Science</title>
+    <style>
+        :root {
+            --primary: #1a237e; /* Deep Academic Blue */
+            --accent: #c6a700; /* Gold for Olympiad */
+            --success: #2e7d32;
+            --bg-color: #f4f4f9;
+            --paper-color: #ffffff;
+            --text-color: #2c2c2c;
+            --border-color: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--paper-color);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 40px;
+            border-top: 8px solid var(--primary);
+            position: relative;
+        }
+
+        /* Header Styling */
+        header {
+            text-align: center;
+            border-bottom: 2px double var(--primary);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: var(--primary);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .exam-meta {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            background: #f8f9fa;
+            padding: 15px;
+            border: 1px solid var(--border-color);
+            margin-top: 20px;
+        }
+
+        .input-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 5px 0;
+        }
+
+        input[type="text"] {
+            border: none;
+            border-bottom: 1px solid var(--text-color);
+            background: transparent;
+            font-family: inherit;
+            font-size: 1rem;
+            padding: 5px;
+            width: 200px;
+            outline: none;
+        }
+
+        input[type="text"]:focus {
+            border-bottom: 2px solid var(--primary);
+        }
+
+        /* Section Styling */
+        .section-header {
+            background: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            margin: 30px 0 20px 0;
+            border-radius: 4px;
+            font-size: 1.2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Question Cards */
+        .question-card {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 5px solid var(--accent);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .question-card:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        /* MCQ Options */
+        .options-grid {
+            display: grid;
+            gap: 10px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 4px;
+        }
+
+        .option-label:hover {
+            background-color: #f0f4ff;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #e3e6f0;
+            color: var(--primary);
+        }
+
+        tr:nth-child(even) {
+            background-color: #fcfcfc;
+        }
+
+        /* Hints */
+        details {
+            margin-top: 15px;
+            border-top: 1px dashed #ccc;
+            padding-top: 10px;
+        }
+
+        summary {
+            cursor: pointer;
+            color: var(--primary);
+            font-style: italic;
+            font-weight: bold;
+            list-style: none; /* Hide default arrow */
+        }
+        
+        summary::after {
+            content: " 💡 Show Hint"; 
+        }
+        
+        details[open] summary::after {
+            content: " ❌ Hide Hint";
+        }
+
+        .hint-content {
+            background: #fffbeb;
+            padding: 10px;
+            border-radius: 4px;
+            margin-top: 5px;
+            color: #856404;
+            font-size: 0.9rem;
+        }
+
+        /* Section 2 Inputs */
+        .answer-box {
+            width: 100%;
+            padding: 8px;
+            margin-top: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: inherit;
+            background: #fafafa;
+        }
+
+        /* Custom Visualizations (CSS Graphs) */
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            height: 150px;
+            gap: 20px;
+            border-left: 2px solid black;
+            border-bottom: 2px solid black;
+            padding: 10px;
+            margin: 20px 0;
+        }
+        .bar {
+            width: 40px;
+            background: var(--primary);
+            text-align: center;
+            color: white;
+            font-size: 0.8rem;
+            position: relative;
+        }
+        .bar span {
+            position: absolute;
+            top: -20px;
+            left: 0;
+            width: 100%;
+            color: black;
+        }
+
+        .hierarchy-flow {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+        .flow-box {
+            border: 2px solid var(--primary);
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        .flow-arrow {
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* Grading & Footer */
+        .submit-section {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid var(--border-color);
+        }
+
+        .btn-submit {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-family: inherit;
+            cursor: pointer;
+            border-radius: 5px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .btn-submit:hover {
+            background: #0d155a;
+        }
+
+        /* Result Modal */
+        #result-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .result-content {
+            background: white;
+            padding: 30px;
+            max-width: 600px;
+            width: 90%;
+            border-radius: 8px;
+            text-align: center;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .score-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            margin: 0 auto 20px auto;
+            border: 5px solid var(--accent);
+        }
+
+        .download-btn {
+            background: var(--success);
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            display: inline-block;
+            margin-top: 15px;
+        }
+        
+        .close-modal {
+            margin-top: 20px;
+            cursor: pointer;
+            text-decoration: underline;
+            color: #666;
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container { padding: 15px; }
+            .exam-meta { flex-direction: column; align-items: flex-start; }
+            .input-group { width: 100%; }
+            input[type="text"] { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Asian Science Olympiad</h1>
+        <h3>Grade 4 Integrated Science (Atoms, Cells & Forces)</h3>
+        <p><strong>Thailand Regional Examination</strong></p>
+        
+        <div class="exam-meta">
+            <div class="input-group">
+                <label>Teacher:</label> <span>MD Showket Hasan</span>
+            </div>
+            <div class="input-group">
+                <label>Time:</label> <span>90 Minutes</span>
+            </div>
+            <div class="input-group">
+                <label>Total Marks:</label> <span>100</span>
+            </div>
+            <div class="input-group">
+                <label>Student Name:</label>
+                <input type="text" id="studentName" placeholder="Enter full name">
+            </div>
+            <div class="input-group">
+                <label>Student Number:</label>
+                <input type="text" id="studentNum" placeholder="Ex: TH-2025-001">
+            </div>
+        </div>
+
+        <div style="text-align: left; margin-top: 20px; font-size: 0.9rem; background: #fffbe6; padding: 10px; border: 1px solid #ffe58f;">
+            <strong>Instructions:</strong><br>
+            • Section 1: Answer all 25 multiple-choice questions.<br>
+            • Section 2: Write concise answers directly in the space provided.<br>
+            • No calculators or electronic devices permitted.<br>
+            • All questions appear in English; answer in English.
+        </div>
+    </header>
+
+    <!-- SECTION 1 -->
+    <div class="section-header">
+        <span>Section 1: Multiple Choice (75 Marks)</span>
+        <span>3 Marks Each</span>
+    </div>
+
+    <form id="quizForm">
+        <!-- Theoretical Questions -->
+        <div id="mcq-container">
+            <!-- Questions will be injected via JS for cleaner code or hardcoded below. 
+                 Given the length, I will hardcode structure for clarity but use loop logic in mind. -->
+            
+            <!-- Q1 -->
+            <div class="question-card" id="q1">
+                <div class="question-text">1. What is the smallest unit of matter that retains all the chemical properties of an element?</div>
+                <div class="options-grid">
+                    <label class="option-label"><input type="radio" name="q1" value="A"> A) A cell</label>
+                    <label class="option-label"><input type="radio" name="q1" value="B"> B) A molecule</label>
+                    <label class="option-label"><input type="radio" name="q1" value="C"> C) An atom</label>
+                    <label class="option-label"><input type="radio" name="q1" value="D"> D) An organelle</label>
+                    <label class="option-label"><input type="radio" name="q1" value="E"> E) A tissue</label>
+                </div>
+                <details><summary></summary><div class="hint-content">Think about what everything—living and non-living—is fundamentally made of. Which building block comes first in the hierarchy?</div></details>
+            </div>
+
+            <!-- Q2 -->
+            <div class="question-card" id="q2">
+                <div class="question-text">2. Which statement best explains why atoms are considered non-living?</div>
+                <div class="options-grid">
+                    <label class="option-label"><input type="radio" name="q2" value="A"> A) They cannot be seen with a microscope</label>
+                    <label class="option-label"><input type="radio" name="q2" value="B"> B) They do not perform life functions like metabolism or reproduction</label>
+                    <label class="option-label"><input type="radio" name="q2" value="C"> C) They are only found in rocks and water</label>
+                    <label class="option-label"><input type="radio" name="q2" value="D"> D) They are smaller than cells</label>
+                    <label class="option-label"><input type="radio" name="q2" value="E"> E) They do not contain electrons</label>
+                </div>
+                <details><summary></summary><div class="hint-content">Recall the basic functions of life. Does a single atom grow, reproduce, or use energy on its own?</div></details>
+            </div>
+
+            <!-- Q3 -->
+            <div class="question-card" id="q3">
+                <div class="question-text">3. According to Cell Theory, which of the following is NOT a core principle?</div>
+                <div class="options-grid">
+                    <label class="option-label"><input type="radio" name="q3" value="A"> A) All living things are made of one or more cells</label>
+                    <label class="option-label"><input type="radio" name="q3" value="B"> B) Cells are the basic unit of structure and function</label>
+                    <label class="option-label"><input type="radio" name="q3" value="C"> C) All cells come from pre-existing cells</label>
+                    <label class="option-label"><input type="radio" name="q3" value="D"> D) Cells are made of atoms</label>
+                    <label class="option-label"><input type="radio" name="q3" value="E"> E) All cells contain a nucleus</label>
+                </div>
+                <details><summary></summary><div class="hint-content">Remember that Cell Theory has exactly three main points. Which option either adds something new or is factually incorrect about all cells (like bacteria)?</div></details>
+            </div>
+
+            <!-- Q4 -->
+            <div class="question-card" id="q4">
+                <div class="question-text">4. Dimitri organizes his science models: cell models in "Life Science" box, atom models in "Physical Science" box. What is the main problem with this?</div>
+                <div class="options-grid">
+                    <label class="option-label"><input type="radio" name="q4" value="A"> A) It makes the models harder to find</label>
+                    <label class="option-label"><input type="radio" name="q4" value="B"> B) It creates a false divide between two connected sciences</label>
+                    <label class="option-label"><input type="radio" name="q4" value="C"> C) Cells are actually part of physical science</label>
+                    <label class="option-label"><input type="radio" name="q4" value="D"> D) Atoms are actually part of life science</label>
+                    <label class="option-label"><input type="radio" name="q4" value="E"> E) It is the correct way to organize them</label>
+                </div>
+                <details><summary></summary><div class="hint-content">Consider the curriculum's main goal: bridging the "Great Divide." Are these subjects truly separate or deeply connected?</div></details>
+            </div>
+
+            <!-- Q5 -->
+            <div class="question-card" id="q5">
+                <div class="question-text">5. A scientist observes a cell with a cell wall and chloroplasts. This cell is most likely:</div>
+                <div class="options-grid">
+                    <label class="option-label"><input type="radio" name="q5" value="A"> A) An animal cell</label>
+                    <label class="option-label"><input type="radio" name="q5" value="B"> B) A prokaryotic cell</label>
+                    <label class="option-label"><input type="radio" name="q5" value="C"> C) A plant cell</label>
+                    <label class="option-label"><input type="radio" name="q5" value="D"> D) A bacterial cell</label>
+                    <label class="option-label"><input type="radio" name="q5" value="E"> E) A human cell</label>
+                </div>
+                <details><summary></summary><div class="hint-content">Look at the features. Which type of cell uniquely needs to make its own food using sunlight?</div></details>
+            </div>
+
+             <!-- Q6 -->
+             <div class="question-card" id="q6">
+                <div class="question-text">6. What is the primary difference between prokaryotic and eukaryotic cells?</div>
+                <div class="options-grid">
+                    <label class="option-label"><input type="radio" name="q6" value="A"> A) Prokaryotic cells are larger</label>
+                    <label class="option-label"><input type="radio" name="q6" value="B"> B) Eukaryotic cells lack a nucleus</label>
+                    <label class="option-label"><input type="radio" name="q6" value="C"> C) Prokaryotic cells lack a membrane-bound nucleus</label>
+                    <label class="option-label"><input type="radio" name="q6" value="D"> D) Only eukaryotic cells are alive</label>
+                    <label class="option-label"><input type="radio" name="q6" value="E"> E) Prokaryotic cells have cell walls</label>
+                </div>
+                <details><summary></summary><div class="hint-content">Focus on the internal complexity. Which type has its DNA protected inside a membrane-bound structure?</div></details>
+            </div>
+
+            <!-- Q7 -->
+            <div class="question-card" id="q7">
+                <div class="question-text">7. A force is best defined as:</div>
+                <div class="options-grid">
+                    <label class="option-label"><input type="radio" name="q7" value="A"> A) A type of energy</label>
+                    <label class="option-label"><input type="radio" name="q7" value="B"> B) A push or a pull</label>
+                    <label class="option-label"><input type="radio" name="q7" value="C"> C) The mass of an object</label>
+                    <label class="option-label"><input type="radio" name="q7" value="D"> D) The speed of movement</label>
+                    <label class="option-label"><input type="radio" name="q7" value="E"> E) A living process</label>
+                </div>
+                <details><summary></summary><div class="hint-content">Think about what causes an object to start moving, stop, or change direction. Is it a property of the object or an action upon it?</div></details>
+            </div>
+
+            <!-- Q8 -->
+            <div class="question-card" id="q8">
+                <div class="question-text">8. Which of the following is an example of a non-contact force?</div>
+                <div class="options-grid">
+                    <label class="option-label"><input type="radio" name="q8" value="A"> A) Friction between shoes and the floor</label>
+                    <label class="option-label"><input type="radio" name="q8" value="B"> B) A hand pushing a box</label>
+                    <label class="option-label"><input type="radio" name="q8" value="C"> C) Air resistance on a flying bird</label>
+                    <label class="option-label"><input type="radio" name="q8" value="D"> D) Gravity pulling a ball downward</label>
+                    <label class="option-label"><input type="radio" name="q8" value="E"> E) Tension in a rope</label>
+                </div>
+                <details><summary></summary><div class="hint-content">Consider whether the two objects need to touch for the force to act. Which force can act across empty space?</div></details>
+            </div>
+
+            <!-- Q9 -->
+            <div class="question-card" id="q9">
+                <div class="question-text">9. In a tug-of-war, Team A pulls with 5 N to the left and Team B pulls with 5 N to the right. What is the net force?</div>
+                <div class="options-grid">
+                    <label class="option-label"><input type="radio" name="q9" value="A"> A) 10 N to the left</label>
+                    <label class="option-label"><input type="radio" name="q9" value="B"> B) 10 N to the right</label>
+                    <label class="option-label"><input type="radio" name="q9" value="C"> C) 0 N</label>
+                    <label class="option-label"><input type="radio" name="q9" value="D"> D) 5 N to the left</label>
+                    <label class="option-label"><input type="radio" name="q9" value="E"> E) 5 N to the right</label>
+                </div>
+                <details><summary></summary><div class="hint-content">When forces are equal and opposite, they cancel each other out. What does this mean for motion?</div></details>
+            </div>
+
+            <!-- Q10 -->
+            <div class="question-card" id="q10">
+                <div class="question-text">10. If an object is at rest and remains at rest, the forces acting on it are:</div>
+                <div class="options-grid">
+                    <label class="option-label"><input type="radio" name="q10" value="A"> A) Unbalanced</label>
+                    <label class="option-label"><input type="radio" name="q10" value="B"> B) Balanced</label>
+                    <label class="option-label"><input type="radio" name="q10" value="C"> C) Only non-contact forces</label>
+                    <label class="option-label"><input type="radio" name="q10" value="D"> D) Only contact forces</label>
+                    <label class="option-label"><input type="radio" name="q10" value="E"> E) Greater than 10 N</label>
+                </div>
+                <details><summary></summary><div class="hint-content">Recall the tug-of-war analogy. When both teams pull equally hard, does the rope move?</div></details>
+            </div>
+
+            <!-- Q11 -->
+            <div class="question-card" id="q11">
+                <div class="question-text">11. Approximately how many atoms are in a single animal cell?</div>
+                <div class="options-grid">
+                    <label class="option-label"><input type="radio" name="q11" value="A"> A) A few hundred</label>
+                    <label class="option-label"><input type="radio" name="q11" value="B"> B) A few thousand</label>
+                    <label class="option-label"><input type="radio" name="q11" value="C"> C) A few million</label>
+                    <label class="option-label"><input type="radio" name="q11" value="D"> D) A few trillion</label>
+                    <label class="option-label"><input type="radio" name="q11" value="E"> E) Exactly one million</label>
+                </div>
+                <details><summary></summary><div class="hint-content">Look at the scale comparison in your materials. A cell is much larger than an atom, so how many tiny atoms might fit inside?</div></details>
+            </div>
+
+            <!-- Q12 -->
+            <div class="question-card" id="q12">
+                <div class="question-text">12. Which level of organization comes directly after "molecules" in the hierarchy from atoms to organisms?</div>
+                <div class="options-grid">
+                    <label class="option-label"><input type="radio" name="q12" value="A"> A) Atoms</label>
+                    <label class="option-label"><input type="radio" name="q12" value="B"> B) Cells</label>
+                    <label class="option-label"><input type="radio" name="q12" value="C"> C) Organelles</label>
+                    <label class="option-label"><input type="radio" name="q12" value="D"> D) Tissues</label>
+                    <label class="option-label"><input type="radio" name="q12" value="E"> E) Organs</label>
+                </div>
+                <details><summary></summary><div class="hint-content">Trace the sequence: atoms → molecules → ? → cells. What are the specialized parts inside a cell called?</div></details>
+            </div>
+
+            <!-- Q13 -->
+            <div class="question-card" id="q13">
+                <div class="question-text">13. The "Great Divide" in science education refers to:</div>
+                <div class="options-grid">
+                    <label class="option-label"><input type="radio" name="q13" value="A"> A) The gap between rich and poor students</label>
+                    <label class="option-label"><input type="radio" name="q13" value="B"> B) The separation between life science and physical science</label>
+                    <label class="option-label"><input type="radio" name="q13" value="C"> C) The difference between plant and animal cells</label>
+                    <label class="option-label"><input type="radio" name="q13" value="D"> D) The space between atoms in a molecule</label>
+                    <label class="option-label"><input type="radio" name="q13" value="E"> E) The force needed to move an object</label>
+                </div>
+                <details><summary></summary><div class="hint-content">Think about how schools often teach subjects in separate classes. What misconception does this create about atoms and cells?</div></details>
+            </div>
+
+            <!-- Analytical Section Start -->
+            <div style="text-align:center; margin: 30px 0; color: var(--primary); font-weight: bold;">--- Analytical & Mathematical Questions ---</div>
+
+            <!-- Q14 Table -->
+            <div class="question-card" id="q14">
+                <div class="question-text">14. Based on the data, which element contributes the highest NUMBER of atoms in a human cell?</div>
+                <table>
+                    <tr><th>Element</th><th>Mass %</th><th>No. of Atoms (approx)</th></tr>
+                    <tr><td>Oxygen</td><td>65%</td><td>2.4 × 10²⁶</td></tr>
+                    <tr><td>Carbon</td><td>18%</td><td>1.6 × 10²⁶</td></tr>
+                    <tr><td>Hydrogen</td><td>10%</td><td>3.7 × 10²⁶</td></tr>
+                    <tr><td>Nitrogen</td><td>3%</td><td>1.3 × 10²⁵</td></tr>
+                </table>
+                <div class="options-grid">
+                    <label class="option-label"><input type="radio" name="q14" value="A"> A) Oxygen</label>
+                    <label class="option-label"><input type="radio" name="q14" value="B"> B) Hydrogen</label>
+                    <label class="option-label"><input type="radio" name="q14" value="C"> C) Carbon</label>
+                    <label class="option-label"><input type="radio" name="q14" value="D"> D) Nitrogen</label>
+                    <label class="option-label"><input type="radio" name="q14" value="E"> E) Others</label>
+                </div>
+                <details><summary></summary><div class="hint-content">Don't just look at the mass column. Compare the "Number of Atoms" column. Why might an element with low mass have more atoms?</div></details>
+            </div>
+
+            <!-- Q15 Graph Logic -->
+            <div class="question-card" id="q15">
+                <div class="question-text">15. Data: 10N force = 2 m/s² acc. | 20N force = 4 m/s² acc. If a 15N force is applied, what is the expected acceleration?</div>
+                <div class="options-grid">
+                    <label class="option-label"><input type="radio" name="q15" value="A"> A) 1 m/s²</label>
+                    <label class="option-label"><input type="radio" name="q15" value="B"> B) 2 m/s²</label>
+                    <label class="option-label"><input type="radio" name="q15" value="C"> C) 3 m/s²</label>
+                    <label class="option-label"><input type="radio" name="q15" value="D"> D) 5 m/s²</label>
+                    <label class="option-label"><input type="radio" name="q15" value="E"> E) 7.5 m/s²</label>
+                </div>
+                <details><summary></summary><div class="hint-content">Look for the mathematical relationship between force and acceleration. Is it doubling? Use the pattern.</div></details>
+            </div>
+
+            <!-- Q16 Table -->
+            <div class="question-card" id="q16">
+                <div class="question-text">16. Based on the evidence, which cell type is most likely a bacterial cell?</div>
+                <table>
+                    <tr><th>Type</th><th>Nucleus</th><th>Cell Wall</th><th>Chloroplasts</th><th>Size (μm)</th></tr>
+                    <tr><td>X</td><td>Yes</td><td>Yes</td><td>Yes</td><td>50</td></tr>
+                    <tr><td>Y</td><td>Yes</td><td>No</td><td>No</td><td>20</td></tr>
+                    <tr><td>Z</td><td>No</td><td>Yes</td><td>No</td><td>2</td></tr>
+                </table>
+                <div class="options-grid">
+                    <label class="option-label"><input type="radio" name="q16" value="A"> A) Cell Type X</label>
+                    <label class="option-label"><input type="radio" name="q16" value="B"> B) Cell Type Y</label>
+                    <label class="option-label"><input type="radio" name="q16" value="C"> C) Cell Type Z</label>
+                    <label class="option-label"><input type="radio" name="q16" value="D"> D) Both X and Y</label>
+                    <label class="option-label"><input type="radio" name="q16" value="E"> E) All three</label>
+                </div>
+                <details><summary></summary><div class="hint-content">Recall that bacteria are prokaryotes. What key feature do prokaryotes lack?</div></details>
+            </div>
+
+            <!-- Q17 -->
+            <div class="question-card" id="q17">
+                <div class="question-text">17. Plant cells double every 2 days. Start: 10 cells. How many cells after 6 days?</div>
+                <div class="options-grid">
+                    <label class="option-label"><input type="radio" name="q17" value="A"> A) 30</label>
+                    <label class="option-label"><input type="radio" name="q17" value="B"> B) 60</label>
+                    <label class="option-label"><input type="radio" name="q17" value="C"> C) 80</label>
+                    <label class="option-label"><input type="radio" name="q17" value="D"> D) 120</label>
+                    <label class="option-label"><input type="radio" name="q17" value="E"> E) 160</label>
+                </div>
+                <details><summary></summary><div class="hint-content">Day 0 = 10, Day 2 = 20... Continue the doubling sequence to Day 6.</div></details>
+            </div>
+
+            <!-- Q18 -->
+            <div class="question-card" id="q18">
+                <div class="question-text">18. Experiment 2: Force Left = 8N, Force Right = 5N, Up/Down = 10N (Balanced). What happens?</div>
+                <div class="options-grid">
+                    <label class="option-label"><input type="radio" name="q18" value="A"> A) The box will move left</label>
+                    <label class="option-label"><input type="radio" name="q18" value="B"> B) The box will move right</label>
+                    <label class="option-label"><input type="radio" name="q18" value="C"> C) The box will move up</label>
+                    <label class="option-label"><input type="radio" name="q18" value="D"> D) Remains stationary</label>
+                    <label class="option-label"><input type="radio" name="q18" value="E"> E) Moves down</label>
+                </div>
+                <details><summary></summary><div class="hint-content">Compare left vs. right forces. The difference tells you the direction.</div></details>
+            </div>
+
+            <!-- Q19 -->
+            <div class="question-card" id="q19">
+                <div class="question-text">19. Atoms → Molecules → ? → Cells → Tissues. What is missing?</div>
+                <div class="options-grid">
+                    <label class="option-label"><input type="radio" name="q19" value="A"> A) Forces</label>
+                    <label class="option-label"><input type="radio" name="q19" value="B"> B) Organs</label>
+                    <label class="option-label"><input type="radio" name="q19" value="C"> C) Organelles</label>
+                    <label class="option-label"><input type="radio" name="q19" value="D"> D) Energy</label>
+                    <label class="option-label"><input type="radio" name="q19" value="E"> E) Gravity</label>
+                </div>
+                <details><summary></summary><div class="hint-content">Think about the specialized parts inside a cell, like the nucleus.</div></details>
+            </div>
+
+            <!-- Q20 -->
+            <div class="question-card" id="q20">
+                <div class="question-text">20. Based on mass data, which statement is true? (Ant cells vs Human cells)</div>
+                <div class="options-grid">
+                    <label class="option-label"><input type="radio" name="q20" value="A"> A) Larger organisms always have larger cells</label>
+                    <label class="option-label"><input type="radio" name="q20" value="B"> B) Cell size stays relatively constant while cell number increases with organism size</label>
+                    <label class="option-label"><input type="radio" name="q20" value="C"> C) Bacteria are not made of cells</label>
+                    <label class="option-label"><input type="radio" name="q20" value="D"> D) Ants have the smallest cells</label>
+                    <label class="option-label"><input type="radio" name="q20" value="E"> E) A fourth grader has 100 times more cells than an ant</label>
+                </div>
+                <details><summary></summary><div class="hint-content">Does a bigger organism mean bigger cells, or just more of them?</div></details>
+            </div>
+
+            <!-- Q21 -->
+            <div class="question-card" id="q21">
+                <div class="question-text">21. Force needed to move box: Wood(3N), Carpet(5N), Ice(2N). You pull with 4N. Where does it move?</div>
+                <div class="options-grid">
+                    <label class="option-label"><input type="radio" name="q21" value="A"> A) Wood only</label>
+                    <label class="option-label"><input type="radio" name="q21" value="B"> B) Carpet only</label>
+                    <label class="option-label"><input type="radio" name="q21" value="C"> C) Ice only</label>
+                    <label class="option-label"><input type="radio" name="q21" value="D"> D) Wood and ice, but not carpet</label>
+                    <label class="option-label"><input type="radio" name="q21" value="E"> E) All three surfaces</label>
+                </div>
+                <details><summary></summary><div class="hint-content">If your pull (4N) is greater than the needed force, movement occurs.</div></details>
+            </div>
+
+            <!-- Q22 -->
+            <div class="question-card" id="q22">
+                <div class="question-text">22. Which organelle stores water and nutrients?</div>
+                <div class="options-grid">
+                    <label class="option-label"><input type="radio" name="q22" value="A"> A) Chloroplast</label>
+                    <label class="option-label"><input type="radio" name="q22" value="B"> B) Vacuole</label>
+                    <label class="option-label"><input type="radio" name="q22" value="C"> C) Ribosome</label>
+                    <label class="option-label"><input type="radio" name="q22" value="D"> D) Cytoplasm</label>
+                    <label class="option-label"><input type="radio" name="q22" value="E"> E) Cell wall</label>
+                </div>
+                <details><summary></summary><div class="hint-content">What large storage container exists in plant cells?</div></details>
+            </div>
+
+            <!-- Q23 -->
+            <div class="question-card" id="q23">
+                <div class="question-text">23. 5N = 10km/h; 10N = 20km/h. If force is 7.5N, predicted speed is?</div>
+                <div class="options-grid">
+                    <label class="option-label"><input type="radio" name="q23" value="A"> A) 12 km/h</label>
+                    <label class="option-label"><input type="radio" name="q23" value="B"> B) 15 km/h</label>
+                    <label class="option-label"><input type="radio" name="q23" value="C"> C) 17.5 km/h</label>
+                    <label class="option-label"><input type="radio" name="q23" value="D"> D) 25 km/h</label>
+                    <label class="option-label"><input type="radio" name="q23" value="E"> E) 30 km/h</label>
+                </div>
+                <details><summary></summary><div class="hint-content">Does speed double when force doubles? Use the ratio.</div></details>
+            </div>
+
+            <!-- Q24 -->
+            <div class="question-card" id="q24">
+                <div class="question-text">24. Based on the table: Gravity and Magnetism act "Without Contact". Friction "Requires Contact". Conclusion?</div>
+                <div class="options-grid">
+                    <label class="option-label"><input type="radio" name="q24" value="A"> A) All forces require contact</label>
+                    <label class="option-label"><input type="radio" name="q24" value="B"> B) Only contact forces change speed</label>
+                    <label class="option-label"><input type="radio" name="q24" value="C"> C) Non-contact forces can act through empty space</label>
+                    <label class="option-label"><input type="radio" name="q24" value="D"> D) Gravity changes direction only</label>
+                    <label class="option-label"><input type="radio" name="q24" value="E"> E) Friction changes direction not speed</label>
+                </div>
+                <details><summary></summary><div class="hint-content">Which forces can work without touching?</div></details>
+            </div>
+
+             <!-- Q25 -->
+             <div class="question-card" id="q25">
+                <div class="question-text">25. A cell divides every 30 mins. 0min=1, 30min=2. How many after 90 minutes?</div>
+                <div class="options-grid">
+                    <label class="option-label"><input type="radio" name="q25" value="A"> A) 4 cells</label>
+                    <label class="option-label"><input type="radio" name="q25" value="B"> B) 6 cells</label>
+                    <label class="option-label"><input type="radio" name="q25" value="C"> C) 8 cells</label>
+                    <label class="option-label"><input type="radio" name="q25" value="D"> D) 16 cells</label>
+                    <label class="option-label"><input type="radio" name="q25" value="E"> E) 32 cells</label>
+                </div>
+                <details><summary></summary><div class="hint-content">0min=1, 30min=2, 60min=4... continue to 90.</div></details>
+            </div>
+        </div>
+
+        <!-- SECTION 2 -->
+        <div class="section-header">
+            <span>Section 2: Open-Ended (25 Marks)</span>
+            <span>2.5 Marks Each</span>
+        </div>
+
+        <div id="open-ended-container">
+            <!-- SQ1 -->
+            <div class="question-card">
+                <div class="question-text">1. Fill in the missing boxes in the hierarchy:</div>
+                <div class="hierarchy-flow">
+                    <div class="flow-box">Atoms</div> <span class="flow-arrow">→</span>
+                    <div class="flow-box">Molecules</div> <span class="flow-arrow">→</span>
+                    <div class="flow-box" style="border-style:dashed;">[Box A]</div> <span class="flow-arrow">→</span>
+                    <div class="flow-box">Cells</div> <span class="flow-arrow">→</span>
+                    <div class="flow-box" style="border-style:dashed;">[Box B]</div> <span class="flow-arrow">→</span>
+                    <div class="flow-box">Organs</div>
+                </div>
+                <input type="text" class="answer-box" name="sq1" placeholder="Box A: ________ Box B: ________">
+                <details><summary></summary><div class="hint-content">Think about specialized parts inside cells and groups of cells.</div></details>
+            </div>
+
+            <!-- SQ2 -->
+            <div class="question-card">
+                <div class="question-text">2. Clara: Push Force = 5N, Friction = 7N. Calculate Net Force and Motion.</div>
+                <input type="text" class="answer-box" name="sq2" placeholder="Net Force = ____ N, Motion? ______">
+                <details><summary></summary><div class="hint-content">If friction is stronger than the push, does the box move?</div></details>
+            </div>
+
+            <!-- SQ3 -->
+            <div class="question-card">
+                <div class="question-text">3. Graph shows: Plant(45), Animal(30), Bacteria(150). If sample has 225 total cells, how many are bacteria?</div>
+                <div class="bar-chart">
+                    <div class="bar" style="height: 30%;"><span>P:45</span></div>
+                    <div class="bar" style="height: 20%;"><span>A:30</span></div>
+                    <div class="bar" style="height: 100%;"><span>B:150</span></div>
+                </div>
+                <input type="text" class="answer-box" name="sq3" placeholder="Enter number">
+                <details><summary></summary><div class="hint-content">Find the fraction of bacteria in the graph, apply it to 225.</div></details>
+            </div>
+
+            <!-- SQ4 -->
+            <div class="question-card">
+                <div class="question-text">4. Cell X (No nucleus, Has Wall). Cell Y (Has Nucleus, Has Wall, Has Chloroplasts). Name one similarity and one difference.</div>
+                <input type="text" class="answer-box" name="sq4" placeholder="Similarity: ____ Difference: ____">
+                <details><summary></summary><div class="hint-content">What do they both have? What does Y have that X lacks?</div></details>
+            </div>
+
+            <!-- SQ5 -->
+            <div class="question-card">
+                <div class="question-text">5. Atomic Mass: Hydrogen(1), Carbon(12), Oxygen(16). If equal numbers of H and O atoms are used, which contributes more mass?</div>
+                <input type="text" class="answer-box" name="sq5" placeholder="One word answer">
+                <details><summary></summary><div class="hint-content">Compare the atomic mass numbers. Which atom is heavier?</div></details>
+            </div>
+
+            <!-- SQ6 -->
+            <div class="question-card">
+                <div class="question-text">6. A book has Gravity(5N down), Normal(5N up), Push(3N right), Friction(3N left). Describe motion.</div>
+                <input type="text" class="answer-box" name="sq6" placeholder="One sentence">
+                <details><summary></summary><div class="hint-content">Are forces balanced vertically? Horizontally?</div></details>
+            </div>
+
+             <!-- SQ7 -->
+             <div class="question-card">
+                <div class="question-text">7. Data: Mitochondria (50), Ribosomes (1000), Vacuoles (3). What is the simplified ratio of Mitochondria to Vacuoles?</div>
+                <input type="text" class="answer-box" name="sq7" placeholder="Ratio X:Y">
+                <details><summary></summary><div class="hint-content">Divide both numbers by their common factor.</div></details>
+            </div>
+
+            <!-- SQ8 -->
+            <div class="question-card">
+                <div class="question-text">8. Plant cell grows from 10 μm to 40 μm in 6 hours. Growth rate per hour?</div>
+                <input type="text" class="answer-box" name="sq8" placeholder="Number with units">
+                <details><summary></summary><div class="hint-content">Total growth divided by total time.</div></details>
+            </div>
+
+            <!-- SQ9 -->
+            <div class="question-card">
+                <div class="question-text">9. Create your own example application for "unbalanced forces."</div>
+                <input type="text" class="answer-box" name="sq9" placeholder="Example: ________">
+                <details><summary></summary><div class="hint-content">Think of everyday situations where things start moving.</div></details>
+            </div>
+
+            <!-- SQ10 -->
+            <div class="question-card">
+                <div class="question-text">10. Atom=0.1nm, Cell=10,000nm. How many atoms fit across one cell?</div>
+                <input type="text" class="answer-box" name="sq10" placeholder="Number">
+                <details><summary></summary><div class="hint-content">Divide cell diameter by atom diameter.</div></details>
+            </div>
+        </div>
+
+        <div class="submit-section">
+            <button type="button" class="btn-submit" onclick="gradeExam()">Submit Examination</button>
+            <p style="font-size: 0.9rem; margin-top: 10px; color: #666;">This will auto-grade Section 1 and generate a report for Section 2.</p>
+        </div>
+    </form>
+</div>
+
+<!-- Modal for Results -->
+<div id="result-modal">
+    <div class="result-content">
+        <h2>Grading Report</h2>
+        <div class="score-circle" id="finalScore">0</div>
+        <p id="grade-message"></p>
+        <div style="text-align: left; background: #f4f4f4; padding: 15px; margin: 20px 0; border-radius: 5px; height: 200px; overflow-y: scroll;">
+            <strong>Quick Feedback:</strong>
+            <ul id="feedback-list"></ul>
+        </div>
+        <a href="#" class="download-btn" id="downloadLink">Download Full Report (.doc)</a>
+        <div class="close-modal" onclick="document.getElementById('result-modal').style.display='none'">Close & Review Paper</div>
+    </div>
+</div>
+
+<script>
+    // Answer Key for MCQs
+    const mcqKey = {
+        q1: 'C', q2: 'B', q3: 'E', q4: 'B', q5: 'C',
+        q6: 'C', q7: 'B', q8: 'D', q9: 'C', q10: 'B',
+        q11: 'D', q12: 'C', q13: 'B', q14: 'B', q15: 'C',
+        q16: 'C', q17: 'C', q18: 'A', q19: 'C', q20: 'B',
+        q21: 'D', q22: 'B', q23: 'B', q24: 'C', q25: 'C'
+    };
+
+    function gradeExam() {
+        let score = 0;
+        let totalMcq = 0;
+        let feedbackHTML = "";
+
+        // Grade MCQs
+        for (let i = 1; i <= 25; i++) {
+            const qName = 'q' + i;
+            const selected = document.querySelector(`input[name="${qName}"]:checked`);
+            
+            if (selected) {
+                if (selected.value === mcqKey[qName]) {
+                    score += 3;
+                    totalMcq += 3;
+                    feedbackHTML += `<li style="color:green">Q${i}: Correct</li>`;
+                } else {
+                    feedbackHTML += `<li style="color:red">Q${i}: Incorrect (Correct: ${mcqKey[qName]})</li>`;
+                }
+            } else {
+                feedbackHTML += `<li style="color:orange">Q${i}: Unanswered</li>`;
+            }
+        }
+
+        // Section 2 "Grading" (Simulation for UI)
+        // Checks if input is non-empty for participation points in this demo
+        let section2Score = 0;
+        for (let i = 1; i <= 10; i++) {
+            const input = document.querySelector(`input[name="sq${i}"]`);
+            if (input && input.value.trim() !== "") {
+                section2Score += 2.5; 
+            }
+        }
+        score += section2Score;
+
+        // Display Modal
+        const modal = document.getElementById('result-modal');
+        const scoreDisplay = document.getElementById('finalScore');
+        const msgDisplay = document.getElementById('grade-message');
+        const feedList = document.getElementById('feedback-list');
+
+        scoreDisplay.innerText = score;
+        feedList.innerHTML = feedbackHTML;
+        
+        if (score >= 90) msgDisplay.innerText = "Exceptional! Ready for National Round.";
+        else if (score >= 75) msgDisplay.innerText = "Proficient! Good understanding.";
+        else msgDisplay.innerText = "Keep practicing! Review Atoms & Forces.";
+
+        modal.style.display = 'flex';
+        
+        prepareDownload(score, totalMcq, section2Score);
+    }
+
+    function prepareDownload(totalScore, mcqScore, s2Score) {
+        const studentName = document.getElementById('studentName').value || "Student";
+        const content = `
+        ASIAN SCIENCE OLYMPIAD - GRADING REPORT
+        ---------------------------------------
+        Student: ${studentName}
+        Date: ${new Date().toLocaleDateString()}
+        
+        TOTAL SCORE: ${totalScore} / 100
+        
+        SECTION 1 (MCQ): ${mcqScore} / 75
+        SECTION 2 (Open): ${s2Score} / 25 (Provisional)
+        
+        PERFORMANCE SUMMARY:
+        ${totalScore >= 90 ? "Exceptional - Advanced Enrichment Recommended" : 
+          totalScore >= 75 ? "Proficient - Ready for National Round" : 
+          "Developing - Review Atoms, Cells & Forces"}
+          
+        SECTION 1 KEY & EXPLANATIONS:
+        1. C (Atom) - Smallest unit of matter.
+        2. B (No life functions) - Atoms don't metabolize.
+        3. E (Nucleus principle) - Not all cells have nuclei.
+        4. B (False divide) - Physics and Life Science are connected.
+        5. C (Plant) - Has wall and chloroplasts.
+        ... (See full key in teacher notes)
+        
+        SECTION 2 SUGGESTED ANSWERS:
+        1. Organelles, Tissues
+        2. Net Force 2N (Opposite), No motion
+        3. 100 Bacteria
+        4. Sim: Cell Wall; Diff: Chloroplasts/Nucleus
+        5. Oxygen
+        6. Remains at rest
+        7. 50:3
+        8. 5 um/hr
+        9. [Student Example]
+        10. 100,000
+        
+        Teacher Signature: __________________
+        `;
+
+        const blob = new Blob([content], { type: 'application/msword' });
+        const url = URL.createObjectURL(blob);
+        const link = document.getElementById('downloadLink');
+        link.href = url;
+        link.download = `Grading_Report_${studentName.replace(/\s/g, '_')}.doc`;
+    }
+</script>
+
+</body>
+</html>
